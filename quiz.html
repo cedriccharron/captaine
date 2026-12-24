@@ -2487,7 +2487,7 @@ function host(){
     if(ph==="lobby"){
       const url=location.origin+location.pathname+"?"+(LOCAL?"local&":"")+"j="+G.code;
       const qr=qrcode(0,"M");qr.addData(url);qr.make();const box=el("div",{className:"qr"});box.innerHTML=qr.createSvgTag({scalable:true,margin:0});
-      const tot=parse(qtext()).length,nb=el("select",{},[...new Set([tot,30,20,10].filter(x=>x<=tot))].map(x=>el("option",{value:x},x+(x===tot?" (toutes)":""))));
+      const tot=parse(qtext()).length,nb=el("select",{},[...new Set([tot,30,20,10].filter(x=>x<=tot))].map(x=>el("option",{value:x,selected:x===(G.num||tot)},x+(x===tot?" (toutes)":""))));nb.onchange=()=>{G.num=+nb.value};
       const sec=el("select",{},[15,20,30].map(x=>el("option",{value:x,selected:x===G.sec},x+" s")));sec.onchange=()=>{G.sec=+sec.value};
       const au=el("select",{},el("option",{value:1},"Automatique"),el("option",{value:0,selected:!G.auto},"Au clic"));au.onchange=()=>{G.auto=au.value==="1"};
       const pl=list();
@@ -2507,7 +2507,7 @@ function host(){
         el("div",{className:"grid"},q.a.map((t,k)=>el("div",{className:"a a"+k+(ph==="rev"&&k!==q.ok?" no":"")},el("i",{},ph==="rev"&&k===q.ok?"✓":SH[k]),el("span",{},t),ph==="rev"&&el("em",{},c[k])))),
         ph==="q"&&el("div",{className:"bar"},el("span",{id:"cnt"}),el("span",{id:"sec"})),
         el("div",{className:"time"},el("div",{id:"tb"})));
-    }else v=el("main",{className:"tv"},bar(ph==="half"?"Mi-temps":"Classement final",ph==="half"?nx("Lancer la 2e manche"):el("button",{className:"main",on:()=>{const pl=G.pl,c=G.code,s=G.sec,a=G.auto;G=fresh();G.code=c;G.sec=s;G.auto=a;for(const k in pl)G.pl[k]={name:pl[k].name,score:0};save();draw();push()}},"Nouvelle partie")),
+    }else v=el("main",{className:"tv"},bar(ph==="half"?"Mi-temps":"Classement final",ph==="half"?nx("Lancer la 2e manche"):el("button",{className:"main",on:()=>{const pl=G.pl,c=G.code,s=G.sec,a=G.auto,nq=G.num;G=fresh();G.num=nq;G.code=c;G.sec=s;G.auto=a;for(const k in pl)G.pl[k]={name:pl[k].name,score:0};save();draw();push()}},"Nouvelle partie")),
       el("div",{className:"mid"},el("h1",{className:"q",style:"margin:0"},ph==="half"?"Mi-temps ! On remplit les verres.":(rank()[0]?rank().filter(p=>p.r===1).map(p=>p.name).join(" et ")+" gagne"+(rank().filter(p=>p.r===1).length>1?"nt":"")+" !":"Terminé")),ranking(12),ph==="end"&&spies()));
     show(v);count();net()}
   const tick=()=>{
